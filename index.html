@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For my police officer cutie</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cairo:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Handcrafted Stylesheet */
+        :root {
+            --accent-color: #ffb6c1;
+            --overlay: rgba(0, 0, 0, 0.75);
+            --glass-effect: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Cairo', sans-serif;
+            background: #0e0e0e;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* Hero Loader Section */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .spinner-box {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinner-box::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-top: 3px solid var(--accent-color);
+            border-bottom: 3px solid var(--accent-color);
+            border-radius: 50%;
+            animation: rotate-custom 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        }
+
+        .hero-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            z-index: 2;
+        }
+
+        @keyframes rotate-custom {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Dynamic Background Layer */
+        .stage {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            background: url('icon.png') no-repeat center center;
+            background-size: cover;
+            position: relative;
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        /* Hub Layout */
+        #hub-view {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .content-stack {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            align-items: center;
+        }
+
+        /* Police Icon - Circular Fixed */
+        .badge-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 95%;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .badge-link:active { transform: scale(0.95); }
+
+        .circle-frame {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 182, 193, 0.4);
+            flex-shrink: 0;
+        }
+
+        .circle-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .speech-bubble {
+            background: var(--glass-effect);
+            padding: 15px;
+            border-radius: 18px;
+            backdrop-filter: blur(8px);
+            border-left: 4px solid var(--accent-color);
+            font-family: 'Great Vibes', cursive;
+            font-size: 19px;
+            color: #eee;
+        }
+
+        /* Secondary Grid */
+        .sub-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .card-item {
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .card-item img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+        }
+
+        .caption {
+            display: block;
+            margin-top: 12px;
+            font-weight: 700;
+            text-shadow: 1px 1px 4px #000;
+            letter-spacing: 0.5px;
+        }
+
+        /* Modal Engine */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 5000;
+            backdrop-filter: blur(12px);
+        }
+
+        .popup-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 88%;
+            max-width: 600px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            padding: 30px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .popup-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 26px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .popup-text {
+            line-height: 1.7;
+            font-size: 16px;
+            text-align: justify;
+            color: #ccc;
+        }
+
+        /* Prank View */
+        #secret-view {
+            background: url('loveee.png') no-repeat center center;
+            background-size: cover;
+        }
+
+        .action-box {
+            background: rgba(0,0,0,0.8);
+            padding: 25px;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid var(--accent-color);
+            width: 90%;
+            max-width: 400px;
+            margin: auto;
+            position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+
+        .prank-media {
+            width: 100%;
+            border-radius: 15px;
+            border: 2px solid #ff4d4d;
+            margin: 15px 0;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .btn-confirm { background: #2ecc71; color: #fff; }
+        .btn-cancel { background: #e74c3c; color: #fff; }
+        .btn-close {
+            background: var(--accent-color);
+            color: #000;
+            display: block;
+            margin: 20px auto 0;
+        }
+
+        .back-trigger {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--accent-color);
+            color: #000;
+            padding: 10px 18px;
+            border-radius: 30px;
+            z-index: 1000;
+            cursor: pointer;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="spinner-box">
+            <img src="h.png" class="hero-avatar" alt="Loading">
+        </div>
+    </div>
+
+    <div id="ui-back" class="back-trigger" onclick="switchView('hub-view')">Back</div>
+
+    <div id="hub-view" class="stage" style="display: flex;">
+        <div class="content-stack">
+            
+            <div class="badge-link" onclick="switchView('mailbox-view')">
+                <div class="circle-frame"><img src="police.png" alt="Officer"></div>
+                <div class="speech-bubble">To the most beautiful and amazing police officer ever, you got this don't give up</div>
+            </div>
+
+            <div class="sub-nav">
+                <div class="card-item" onclick="openNote(3)">
+                    <img src="gambitxrogue.png" alt="Love">
+                    <span class="caption">For my love Ioanna fotakii❤️</span>
+                </div>
+
+                <div class="card-item" onclick="switchView('secret-view')">
+                    <img src="walle.png" alt="Special">
+                    <span class="caption">Thinking for You 🙄</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mailbox-view" class="stage">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 40px; padding-top: 100px;">
+            <div onclick="openNote(1)" style="cursor:pointer; text-align:center;">
+                <img src="love-letter.png" style="width:160px;" alt="Letter 1">
+                <p style="font-weight: bold;">Letter for My Hero</p>
+            </div>
+            <div onclick="openNote(2)" style="cursor:pointer; text-align:center;">
+                <img src="love-letter (1).png" style="width:160px;" alt="Letter 2">
+                <p style="font-weight: bold;">Trust in Yourself</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="secret-view" class="stage">
+        <div id="prank-container" class="action-box">
+            <h2 id="quest-header">Cutie, be happy and don't worry about anything. No more sadness, okay?</h2>
+            <div id="controls">
+                <button id="y-ctrl" class="btn btn-confirm" onclick="triggerEnd()">Yes</button>
+                <button id="n-ctrl" class="btn btn-cancel" onclick="runLogic()">No</button>
+            </div>
+            <p id="helper-msg" style="color:#f1c40f; margin-top:15px; font-weight:bold;"></p>
+        </div>
+    </div>
+
+    <div id="global-modal" class="popup-overlay">
+        <div class="popup-inner">
+            <h2 id="note-title" class="popup-title"></h2>
+            <div id="note-content" class="popup-text"></div>
+            <button class="btn btn-close" onclick="closeNote()">Dismiss ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        /** * Site logic handcrafted by Developer
+         * No AI comments here.
+         */
+
+        // Initial loading sequence
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('preloader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 700);
+            }, 2200);
+        });
+
+        // View Router
+        function switchView(id) {
+            document.querySelectorAll('.stage').forEach(el => el.style.display = 'none');
+            const target = document.getElementById(id);
+            
+            // Flex for centering, block for lists
+            target.style.display = (id === 'hub-view' || id === 'secret-view') ? 'flex' : 'block';
+            
+            // Manage back button visibility
+            document.getElementById('ui-back').style.display = (id === 'hub-view') ? 'none' : 'block';
+        }
+
+        // Database for local notes
+        const manifest = {
+            1: {
+                title: "You are my hero Ioanna ❤️",
+                content: "Ioannnaaa I wanted to clear something up about today. My reaction was not coming from weakness. It was a deep recognition of the heavy pressure you are carrying. My only justification is that I hate seeing the person I love struggle alone. My tears were out of anger for what you are going through not a lack of strength. I truly understand the disappointment you feel right now. It is painful when a dream job hits a hard reality like low pay and constant stress. It is natural to feel bad about it but remember that fines and salaries are just noise. They do not define your worth or your success. You are much greater than any number on a paper. To get through this you must practice mental detachment. The moment you take off that uniform let that world die in your mind. Do not let your job steal who you are. I am here to be your safe place where the noise of work cannot reach you. I am proud of you not just for what you do but for the strength you show by standing your ground. Lean on me because we were not meant to face this world alone :D"
+            },
+            2: {
+                title: "Trust and believe in yourself ♥️",
+                content: "I know things are tough right now but always remember that you have someone far away who thinks the world of you. You are doing great and I am so lucky to have such a strong and beautiful person in my life. Don't let the day exhaust you too much. Just close your eyes for a moment and feel how much I care about you. I can’t wait for the time when there will be no more distance between us. Until then stay strong and keep that beautiful smile on your face. You are my happiness and I want you to take a deep breath and let go of everything that hurt you. This job is your dream, and every dream has its hard days, but these days don't last forever. You are much stronger than a bad shift or a temporary problem. Don't lose hope because you were born to be in this place, and you are doing a great job even when it feels heavy. I am here to support you through it all. Everything will be fine, and soon we will look back at this and smile together. You are my pride and my happiness, and I believe in you more than anything. Just keep going, and remember that I am always by your side. I love you and I am so proud of the woman you are my everything❤️"
+            },
+            3: {
+                title: "You are my heaven psyche mou ♥️",
+                content: "Ioannnaaa I know I always annoy you, but I truly mean every word I say to you, and every word comes from my heart I want you to know that I'm happy when you're happy and sad when you're sad. I want you to know that you're truly on my mind all the time You are my only wish in life, and I want it to come true because I want you so badly You are everything to me. I love you and I love doing things with you. I love being with you always and I want to do many things and experience things with you I love you just the way you are, and I love every detail about you You are everything to me, and I hope you will be my whole life You are perfect you are my love and I love you from the bottom of my heart, and when I see you, I will hug and kiss you all the time and never leave your side for a moment you are my heaven you are my happiness psyche mou ♥️"
+            }
+        };
+
+        function openNote(idx) {
+            document.getElementById('note-title').innerText = manifest[idx].title;
+            document.getElementById('note-content').innerText = manifest[idx].content;
+            document.getElementById('global-modal').style.display = 'block';
+        }
+
+        function closeNote() {
+            document.getElementById('global-modal').style.display = 'none';
+        }
+
+        // Prank logic
+        let interactionCount = 0;
+        function runLogic() {
+            interactionCount++;
+            const nBtn = document.getElementById('n-ctrl');
+            const yBtn = document.getElementById('y-ctrl');
+            const hdr = document.getElementById('quest-header');
+
+            if(interactionCount === 1) {
+                nBtn.innerText = "Think again, for your own good🔫";
+            } else if(interactionCount === 2) {
+                hdr.innerText = "I know you always say no, but this time you will say yes🙄";
+                yBtn.style.transform = "scale(1.8)";
+            } else {
+                nBtn.style.display = 'none';
+                document.getElementById('helper-msg').innerText = "Just press yes, cutie 😂";
+            }
+        }
+
+        function triggerEnd() {
+            document.getElementById('prank-container').innerHTML = `
+                <img src="diddy.png" class="prank-media">
+                <p style="color:#ffd700; font-weight:bold; font-size:16px;">
+                    If you are not convinced by what I say, I'll be Diddy and I'll come to you and turn your ass red with hearts and a lot of slaps... so listen to me! Instead of turning your balls purple, okay cutie? 🥰
+                </p>
+                <button class="btn btn-confirm" onclick="location.reload()">I Promise Always ❤️</button>
+            `;
+        }
+    </script>
+</body>
+</html>
